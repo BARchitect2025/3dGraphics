@@ -3,6 +3,7 @@ import pygame
 import math
 import copy
 import json
+import os
 
 
 # Speed vars
@@ -60,7 +61,10 @@ def ray_triangle_intersection(ray_origin, ray_vec, v0, v1, v2):
 
 
 # To find the directories of data files
-settings_path = "../data/settings.json"
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+
+settings_path = os.path.join(base_dir, "settings.json")
 
 
 # Load graphics settings
@@ -76,7 +80,7 @@ game_settings = pygame.FULLSCREEN if settings_data["fullscreen"] else 0
 
 
 # Input floor mesh file
-floor_path = "../data/floor.json"
+floor_path = os.path.join(base_dir, "floor.json")
 
 floor_data = ""
 with open(floor_path, "r") as floor_file:
@@ -85,7 +89,7 @@ with open(floor_path, "r") as floor_file:
 
 
 # Input dark floor mesh file
-dark_floor_path = "../data/dark_floor.json"
+dark_floor_path = os.path.join(base_dir, "dark_floor.json")
 
 dark_floor_data = ""
 with open(dark_floor_path, "r") as dark_floor_file:
@@ -94,7 +98,7 @@ with open(dark_floor_path, "r") as dark_floor_file:
 
 
 # Import beveled block thing
-slimything_path = "../data/slimything.json"
+slimything_path = os.path.join(base_dir, "slimything.json")
 
 slimything_data = ""
 with open(slimything_path, "r") as slimything_file:
